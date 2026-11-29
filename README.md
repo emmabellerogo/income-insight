@@ -1,18 +1,27 @@
 # Income Insight
 
-**Will this person earn more than \$50K a year?** Income Insight answers that for
-one person or a whole spreadsheet in seconds, using a neural network trained on the
-real UCI *Adult Income* census data (48,842 people). Each answer includes a
-probability estimate evaluated for calibration on held-out data. The app shows how the
-network works, how it was evaluated, and where it makes different kinds of mistakes
-for women and men. It is a CST-435 Topic 2 teaching project, not a tool for real
-hiring, lending or eligibility decisions.
+**A deployed neural network that predicts whether a person earns over $50K, with calibrated probabilities and a fairness audit by sex.**
+
+[**Try the live app**](https://cst-435-topic-2-oxbelz7s9ehhkfyfxkmpki.streamlit.app/) · [API docs](https://income-insight-api-0n96.onrender.com/docs) · [Model card](MODEL_CARD.md)
+
+| | |
+|---|---|
+| **Data** | UCI Adult census data, 48,842 people, stratified 70/15/15 split |
+| **Model** | PyTorch MLP (84 → 64 → 32 → 1, GELU), picked from 3 configurations on validation only |
+| **Test results** | 85.4% accuracy, 0.906 ROC-AUC, evaluated once on 7,327 held-out rows |
+| **Fairness** | SQL audit of error rates by sex: women earning over $50K are missed more often (FNR 41.5% vs 38.0%) |
+| **Stack** | Streamlit UI → FastAPI on Render → Supabase Postgres, with row-level security and CI tests |
+| **Team** | Emma Rogoveanu (data, training, evaluation, API, audit, final UI fixes) and Komal Khan (initial Streamlit frontend). See [Team](#team). |
+
+Built for CST-435 (Deep Learning) at Grand Canyon University. A teaching project, not a tool for real hiring, lending or eligibility decisions.
+
+---
 
 ## Live deployment
 
 | Tier | Platform | URL |
 |------|----------|-----|
-| **Source** | GitHub | <https://github.com/emmabellerogo/cst-435-topic-2> |
+| **Source** | GitHub | <https://github.com/emmabellerogo/income-insight> |
 | **UI** | Streamlit Community Cloud | <https://cst-435-topic-2-oxbelz7s9ehhkfyfxkmpki.streamlit.app/> |
 | **API** | Render (FastAPI) | <https://income-insight-api-0n96.onrender.com> (try [`/healthz`](https://income-insight-api-0n96.onrender.com/healthz), [`/version`](https://income-insight-api-0n96.onrender.com/version), [`/docs`](https://income-insight-api-0n96.onrender.com/docs)) |
 | **Data** | Supabase Postgres | project ref `avdohphpqletgsoevrwm` (`https://avdohphpqletgsoevrwm.supabase.co`) |
@@ -257,8 +266,8 @@ substantially. Possible mitigations are listed in [MODEL_CARD.md](MODEL_CARD.md)
 Requires Python 3.11 (Render uses 3.11.9).
 
 ```bash
-git clone https://github.com/emmabellerogo/cst-435-topic-2.git
-cd cst-435-topic-2
+git clone https://github.com/emmabellerogo/income-insight.git
+cd income-insight
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt          # both tiers + pytest
 
@@ -361,11 +370,11 @@ started by hand from the Actions tab.
   is skipped, and `-rs` prints the skip reason in the log.
 
 Recorded runs (read with `gh run list` on 2026-10-04):
-- [run 37240404601](https://github.com/emmabellerogo/cst-435-topic-2/actions/runs/37240404601):
+- [run 37240404601](https://github.com/emmabellerogo/income-insight/actions/runs/37240404601):
   `db4bbf6`, success
-- [run 37241871026](https://github.com/emmabellerogo/cst-435-topic-2/actions/runs/37241871026):
+- [run 37241871026](https://github.com/emmabellerogo/income-insight/actions/runs/37241871026):
   `2891d46`, success
-- [run 37245649136](https://github.com/emmabellerogo/cst-435-topic-2/actions/runs/37245649136):
+- [run 37245649136](https://github.com/emmabellerogo/income-insight/actions/runs/37245649136):
   `8bee7fa`, success, `209 passed, 1 skipped`
 
 Run 37245630017 (`93e6c0a`) was cancelled by the concurrency rule when the next push
