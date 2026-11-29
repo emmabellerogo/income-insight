@@ -11,7 +11,7 @@
 | **Test results** | 85.4% accuracy, 0.906 ROC-AUC, evaluated once on 7,327 held-out rows |
 | **Fairness** | SQL audit of error rates by sex: women earning over $50K are missed more often (FNR 41.5% vs 38.0%) |
 | **Stack** | Streamlit UI → FastAPI on Render → Supabase Postgres, with row-level security and CI tests |
-| **Team** | Emma Rogoveanu (data, training, evaluation, API, audit, final UI fixes) and Komal Khan (initial Streamlit frontend). See [Team](#team). |
+| **Team** | Two-person project. Komal Khan built the six-tab Streamlit app and its first test suite. Emma Rogoveanu built the data pipeline, training, evaluation, FastAPI service and fairness audit, and made the final UI fixes. See [Team](#team). |
 
 Built for CST-435 (Deep Learning) at Grand Canyon University. A teaching project, not a tool for real hiring, lending or eligibility decisions.
 
